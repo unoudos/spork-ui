@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spork Demo - Panel Reactivo</title>
   <!-- Carga de Spork CSS -->
-  <link rel="stylesheet" href="spork.css">
+  <link rel="stylesheet" href="spork.min.css">
 </head>
 <body>
 
@@ -62,7 +62,7 @@
           <div class="sz-row sz-spread">
             <div>
               <h1 class="sz-h1" data-spork-text="greeting">¡Hola, Victor!</h1>
-              <p class="sz-caption">Sistema ligero ejecutándose con Spork v3.2 Core sin overhead de navegador.</p>
+              <p class="sz-caption">Sistema ligero ejecutándose con Spork v4.5 Core sin overhead de navegador.</p>
             </div>
             <div>
               <span class="sz-badge sz-badge-success">● Runtime Activo</span>
@@ -114,7 +114,7 @@
 
     <!-- 4. Barra de Estado Inferior -->
     <footer class="sz-statusbar">
-      <div class="sz-statusbar-item">Spork v3.2 Engine</div>
+      <div class="sz-statusbar-item">Spork v4.5 Engine</div>
       <div class="sz-statusbar-sep"></div>
       <div class="sz-statusbar-item" data-spork-text="statusMessage">Listo</div>
       <div class="sz-statusbar-sep"></div>
@@ -146,8 +146,8 @@
         <p>Este entorno de pruebas demuestra la sinergia entre:</p>
         <br>
         <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
-          <li><b>Spork CSS v3.1:</b> Estilos nativos, variables fluidas y componentes limpios.</li>
-          <li><b>Spork JS v3.2:</b> Micro-runtime reactivo con delegación de eventos y reconciliación de DOM basada en claves.</li>
+          <li><b>Spork CSS v4.5:</b> Estilos nativos, variables fluidas y componentes limpios.</li>
+          <li><b>Spork JS v4.5:</b> Micro-runtime reactivo con delegación de eventos y reconciliación de DOM basada en claves.</li>
         </ul>
       </div>
       <div class="sz-modal-footer">
@@ -157,13 +157,13 @@
   </div>
 
   <!-- Carga de Spork JS -->
-  <script src="spork.js"></script>
+  <script src="spork.min.js"></script>
 
   <!-- Lógica y Estado de la Demo -->
   <script>
     // Inicializamos el estado reactivo con Spork.state
     const state = Spork.state({
-      appName: "Spork Workspace v3.2",
+      appName: "Spork Workspace v4.5",
       greeting: "¡Hola de nuevo!",
       newTaskText: "",
       currentPriority: "all",
@@ -173,7 +173,7 @@
       statusMessage: "Sistema inicializado correctamente",
       tasks: [
         { id: 1, text: "Compilar transpilador a Rust y WebAssembly", priority: "alta", completed: false },
-        { id: 2, text: "Optimizar motor de renderizado virtual en vspk", priority: "normal", completed: true },
+        { id: 2, text: "Optimizar motor de renderizado virtual en spkui", priority: "normal", completed: true },
         { id: 3, text: "Probar bindings nativos en C, Go y Python", priority: "alta", completed: false }
       ],
 
