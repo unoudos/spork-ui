@@ -1108,12 +1108,12 @@ input[type=checkbox],input[type=range],input[type=radio]{accent-color:var(--sz-p
 .sz-dark[data-accent="ambar"], [data-theme="dark"][data-accent="ambar"] { --sz-primary: #f5b301; --sz-on-primary: #2b1f00; }
 @media (prefers-color-scheme: light) { :root[data-accent="ambar"]:not(.sz-dark):not([data-theme="dark"]) { --sz-bg: #f6f4ee; } }
 @media (prefers-color-scheme: dark) { :root[data-accent="ambar"]:not(.sz-light):not([data-theme="light"]) { --sz-primary: #f5b301; --sz-on-primary: #2b1f00; } }
-/* Verde azulado */
-[data-accent="azulado"] { --sz-primary: #0b7d6b; --sz-on-primary: #ffffff; }
-.sz-light[data-accent="azulado"], [data-theme="light"][data-accent="azulado"] { --sz-bg: #f1f6f4; }
-.sz-dark[data-accent="azulado"], [data-theme="dark"][data-accent="azulado"] { --sz-primary: #3ecfb2; --sz-on-primary: #06251f; }
-@media (prefers-color-scheme: light) { :root[data-accent="azulado"]:not(.sz-dark):not([data-theme="dark"]) { --sz-bg: #f1f6f4; } }
-@media (prefers-color-scheme: dark) { :root[data-accent="azulado"]:not(.sz-light):not([data-theme="light"]) { --sz-primary: #3ecfb2; --sz-on-primary: #06251f; } }
+/* Azulado (cian) */
+[data-accent="azulado"] { --sz-primary: #00799a; --sz-on-primary: #ffffff; }
+.sz-light[data-accent="azulado"], [data-theme="light"][data-accent="azulado"] { --sz-bg: #f0f6f9; }
+.sz-dark[data-accent="azulado"], [data-theme="dark"][data-accent="azulado"] { --sz-primary: #22c1e0; --sz-on-primary: #04222b; }
+@media (prefers-color-scheme: light) { :root[data-accent="azulado"]:not(.sz-dark):not([data-theme="dark"]) { --sz-bg: #f0f6f9; } }
+@media (prefers-color-scheme: dark) { :root[data-accent="azulado"]:not(.sz-light):not([data-theme="light"]) { --sz-primary: #22c1e0; --sz-on-primary: #04222b; } }
 
 /* ── Separación entre controles (siempre) ──
    Botones, cuadros de texto, selectores y deslizadores sueltos llevan 8 px a la derecha y debajo, así que nunca quedan pegados.
