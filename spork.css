@@ -1086,3 +1086,38 @@ input[type=checkbox],input[type=range],input[type=radio]{accent-color:var(--sz-p
 :root:not(.sz-light):not([data-theme=light]) .sz-btn-filled{background:#4a4e56;border-color:#c3c8d1;color:#fff}
 :root:not(.sz-light):not([data-theme=light]) .sz-btn-filled:hover:not(:disabled){background:#555a63}
 }
+
+/* ── Acentos de color ──
+   <html data-accent="verde|azul|ambar|azulado"> cambia el color primario en el tema claro y en el oscuro;
+   sin atributo queda el estándar (violeta en claro, plata en oscuro). En JS: Spork.accent("azul"). */
+/* Verde */
+[data-accent="verde"] { --sz-primary: #2e7d32; --sz-on-primary: #ffffff; }
+.sz-light[data-accent="verde"], [data-theme="light"][data-accent="verde"] { --sz-bg: #f4f5f7; }
+.sz-dark[data-accent="verde"], [data-theme="dark"][data-accent="verde"] { --sz-primary: #4caf50; --sz-on-primary: #0b2e0e; }
+@media (prefers-color-scheme: light) { :root[data-accent="verde"]:not(.sz-dark):not([data-theme="dark"]) { --sz-bg: #f4f5f7; } }
+@media (prefers-color-scheme: dark) { :root[data-accent="verde"]:not(.sz-light):not([data-theme="light"]) { --sz-primary: #4caf50; --sz-on-primary: #0b2e0e; } }
+/* Azul */
+[data-accent="azul"] { --sz-primary: #1a6ddb; --sz-on-primary: #ffffff; }
+.sz-light[data-accent="azul"], [data-theme="light"][data-accent="azul"] { --sz-bg: #f4f6fb; }
+.sz-dark[data-accent="azul"], [data-theme="dark"][data-accent="azul"] { --sz-primary: #5aa0ff; --sz-on-primary: #0b1b33; }
+@media (prefers-color-scheme: light) { :root[data-accent="azul"]:not(.sz-dark):not([data-theme="dark"]) { --sz-bg: #f4f6fb; } }
+@media (prefers-color-scheme: dark) { :root[data-accent="azul"]:not(.sz-light):not([data-theme="light"]) { --sz-primary: #5aa0ff; --sz-on-primary: #0b1b33; } }
+/* Ámbar (rayo de Spork) */
+[data-accent="ambar"] { --sz-primary: #a86e00; --sz-on-primary: #ffffff; }
+.sz-light[data-accent="ambar"], [data-theme="light"][data-accent="ambar"] { --sz-bg: #f6f4ee; }
+.sz-dark[data-accent="ambar"], [data-theme="dark"][data-accent="ambar"] { --sz-primary: #f5b301; --sz-on-primary: #2b1f00; }
+@media (prefers-color-scheme: light) { :root[data-accent="ambar"]:not(.sz-dark):not([data-theme="dark"]) { --sz-bg: #f6f4ee; } }
+@media (prefers-color-scheme: dark) { :root[data-accent="ambar"]:not(.sz-light):not([data-theme="light"]) { --sz-primary: #f5b301; --sz-on-primary: #2b1f00; } }
+/* Verde azulado */
+[data-accent="azulado"] { --sz-primary: #0b7d6b; --sz-on-primary: #ffffff; }
+.sz-light[data-accent="azulado"], [data-theme="light"][data-accent="azulado"] { --sz-bg: #f1f6f4; }
+.sz-dark[data-accent="azulado"], [data-theme="dark"][data-accent="azulado"] { --sz-primary: #3ecfb2; --sz-on-primary: #06251f; }
+@media (prefers-color-scheme: light) { :root[data-accent="azulado"]:not(.sz-dark):not([data-theme="dark"]) { --sz-bg: #f1f6f4; } }
+@media (prefers-color-scheme: dark) { :root[data-accent="azulado"]:not(.sz-light):not([data-theme="light"]) { --sz-primary: #3ecfb2; --sz-on-primary: #06251f; } }
+
+/* ── Separación entre controles (siempre) ──
+   Botones, cuadros de texto, selectores y deslizadores sueltos llevan 8 px a la derecha y debajo, así que nunca quedan pegados.
+   No se aplica donde ya manda un gap (.sz-row, .sz-col, .sz-grid, .sz-card, contenedores flex/grid) ni a los controles
+   colocados por coordenadas (.spk-ctrl). Con :where() tiene especificidad cero: cualquier regla tuya la sustituye. */
+:where(.sz-btn,.sz-input,.sz-select,.sz-textarea,.sz-slider,input[type=range]):where(:not(.spk-ctrl)){margin:0 8px 8px 0}
+:where(.sz-row,.sz-col,.sz-grid,.sz-field,.sz-card,.sz-page,.sz-modal,.sz-toolbar,[style*="display:flex"],[style*="display: flex"],[style*="display:grid"],[style*="display: grid"])>:where(.sz-btn,.sz-input,.sz-select,.sz-textarea,.sz-slider,input[type=range]){margin:0}

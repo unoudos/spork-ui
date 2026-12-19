@@ -825,6 +825,15 @@
     refresh:   refresh,        /* reevalúa todos los bindings */
     destroy:   destroy,
     rebuild:   function () { buildIndex(); dirtyAll = true; render(); },
+    accents:   ["verde", "azul", "ambar", "azulado"],
+    /* color de acento: Spork.accent("azul") lo pone, Spork.accent("") vuelve al estándar, sin argumento devuelve el actual */
+    accent:    function (name) {
+      var h = document.documentElement;
+      if (name === undefined) return h.getAttribute("data-accent") || "";
+      h.style.removeProperty("--sz-primary");
+      if (name) h.setAttribute("data-accent", String(name)); else h.removeAttribute("data-accent");
+      return name || "";
+    },
     _eval:     function (src, o) { return evaluate(src, o); },
     _stats:    stats,
     configure: function (options) {

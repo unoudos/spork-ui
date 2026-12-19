@@ -77,7 +77,7 @@
             <a href="#tabla">20. Tablas</a>
             <a href="#animaciones">21. Animaciones</a>
             <a href="#utilidades">22. Utilidades</a>
-            <a href="#temas">23. Temas claro/oscuro</a>
+            <a href="#temas">23. Temas y acentos de color</a>
             <a href="#app-components">24. Componentes de App</a>
             <a href="#seguridad">25. Seguridad, CSP y rendimiento</a>
         </div>
@@ -979,7 +979,7 @@ sz-p-0   sz-p-1   sz-p-2   sz-p-3   sz-m-0</div>
 <!-- 23. TEMAS                                                             -->
 <!-- ══════════════════════════════════════════════════════════════════════ -->
 <div class="sz-card" id="temas">
-    <h2 class="sz-h2">23. Temas Claro / Oscuro</h2>
+    <h2 class="sz-h2">23. Temas Claro / Oscuro y acentos de color</h2>
     <p class="sz-p">Spork CSS usa variables CSS para temas. El tema claro es el predeterminado (<code class="sz-mono">:root</code>), el oscuro se activa con <code class="sz-mono">.sz-dark</code> o <code class="sz-mono">data-theme="dark"</code>. También respeta <code class="sz-mono">prefers-color-scheme</code> automáticamente sin JS.</p>
 
     <div class="demo-box">
@@ -1005,6 +1005,30 @@ sz-p-0   sz-p-1   sz-p-2   sz-p-3   sz-m-0</div>
                 <button class="sz-btn sz-btn-filled sz-btn-sm">Botón</button>
             </div>
         </div>
+    <h3 class="sz-h3" style="margin-top:20px">Acentos de color</h3>
+    <p class="sz-p">Además del tema claro u oscuro puedes elegir un <strong>acento</strong>: cambia el color primario (sliders, interruptores, barras, enlaces, foco) y da un tono suave al fondo claro. Funciona con cualquier tema. Hay cuatro: <code class="sz-mono">verde</code>, <code class="sz-mono">azul</code>, <code class="sz-mono">ambar</code> (el rayo de Spork) y <code class="sz-mono">azulado</code>. Sin acento queda el estándar (violeta en claro, plata en oscuro).</p>
+    <div class="sz-row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <button class="sz-btn sz-btn-outlined sz-btn-sm" onclick="Spork.accent('')">Estándar</button>
+        <button class="sz-btn sz-btn-outlined sz-btn-sm" onclick="Spork.accent('verde')">Verde</button>
+        <button class="sz-btn sz-btn-outlined sz-btn-sm" onclick="Spork.accent('azul')">Azul</button>
+        <button class="sz-btn sz-btn-outlined sz-btn-sm" onclick="Spork.accent('ambar')">Ámbar</button>
+        <button class="sz-btn sz-btn-outlined sz-btn-sm" onclick="Spork.accent('azulado')">Azulado</button>
+    </div>
+    <p class="sz-caption">Prueba los botones: cambia el acento de toda la página; alterna también el tema de arriba para ver las dos versiones.</p>
+    <div class="code-snippet"><span class="cmt">// En HTML: un atributo, sin JS</span>
+<span class="tag">&lt;html</span> <span class="attr">data-accent</span>=<span class="str">"azul"</span><span class="tag">&gt;</span>
+
+<span class="cmt">// En JS</span>
+Spork.accent(<span class="str">"ambar"</span>);   <span class="cmt">// lo pone</span>
+Spork.accent(<span class="str">""</span>);        <span class="cmt">// vuelve al estándar</span>
+Spork.accent();          <span class="cmt">// devuelve el actual</span>
+Spork.accents;           <span class="cmt">// ["verde", "azul", "ambar", "azulado"]</span>
+
+<span class="cmt">// En un solo elemento (con su tema forzado)</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"sz-dark"</span> <span class="attr">data-accent</span>=<span class="str">"azulado"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+
+<span class="cmt">// En spkui / spk (Ui de spkui y ui.theme de Spork-Basic)</span>
+Ui.theme(<span class="str">"azul"</span>);        ui.theme(<span class="str">"azul"</span>)</div>
     </div>
 
     <div class="code-snippet"><span class="cmt">// Toggle con JS</span>

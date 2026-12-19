@@ -1105,6 +1105,41 @@ input[type=checkbox],input[type=range],input[type=radio]{accent-color:var(--sz-p
 .counter-display { font-size: 2.5rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--sz-primary); min-width: 3ch; text-align: center; line-height: 1; }
 .live-echo { font-size: 1.2rem; font-weight: 500; color: var(--sz-primary); min-height: 1.4em; }
 .chip-list { display: flex; flex-wrap: wrap; gap: 8px; min-height: 36px; align-items: flex-start; align-content: flex-start; }
+
+/* ── Acentos de color ──
+   <html data-accent="verde|azul|ambar|azulado"> cambia el color primario en el tema claro y en el oscuro;
+   sin atributo queda el estándar (violeta en claro, plata en oscuro). En JS: Spork.accent("azul"). */
+/* Verde */
+[data-accent="verde"] { --sz-primary: #2e7d32; --sz-on-primary: #ffffff; }
+.sz-light[data-accent="verde"], [data-theme="light"][data-accent="verde"] { --sz-bg: #f4f5f7; }
+.sz-dark[data-accent="verde"], [data-theme="dark"][data-accent="verde"] { --sz-primary: #4caf50; --sz-on-primary: #0b2e0e; }
+@media (prefers-color-scheme: light) { :root[data-accent="verde"]:not(.sz-dark):not([data-theme="dark"]) { --sz-bg: #f4f5f7; } }
+@media (prefers-color-scheme: dark) { :root[data-accent="verde"]:not(.sz-light):not([data-theme="light"]) { --sz-primary: #4caf50; --sz-on-primary: #0b2e0e; } }
+/* Azul */
+[data-accent="azul"] { --sz-primary: #1a6ddb; --sz-on-primary: #ffffff; }
+.sz-light[data-accent="azul"], [data-theme="light"][data-accent="azul"] { --sz-bg: #f4f6fb; }
+.sz-dark[data-accent="azul"], [data-theme="dark"][data-accent="azul"] { --sz-primary: #5aa0ff; --sz-on-primary: #0b1b33; }
+@media (prefers-color-scheme: light) { :root[data-accent="azul"]:not(.sz-dark):not([data-theme="dark"]) { --sz-bg: #f4f6fb; } }
+@media (prefers-color-scheme: dark) { :root[data-accent="azul"]:not(.sz-light):not([data-theme="light"]) { --sz-primary: #5aa0ff; --sz-on-primary: #0b1b33; } }
+/* Ámbar (rayo de Spork) */
+[data-accent="ambar"] { --sz-primary: #a86e00; --sz-on-primary: #ffffff; }
+.sz-light[data-accent="ambar"], [data-theme="light"][data-accent="ambar"] { --sz-bg: #f6f4ee; }
+.sz-dark[data-accent="ambar"], [data-theme="dark"][data-accent="ambar"] { --sz-primary: #f5b301; --sz-on-primary: #2b1f00; }
+@media (prefers-color-scheme: light) { :root[data-accent="ambar"]:not(.sz-dark):not([data-theme="dark"]) { --sz-bg: #f6f4ee; } }
+@media (prefers-color-scheme: dark) { :root[data-accent="ambar"]:not(.sz-light):not([data-theme="light"]) { --sz-primary: #f5b301; --sz-on-primary: #2b1f00; } }
+/* Verde azulado */
+[data-accent="azulado"] { --sz-primary: #0b7d6b; --sz-on-primary: #ffffff; }
+.sz-light[data-accent="azulado"], [data-theme="light"][data-accent="azulado"] { --sz-bg: #f1f6f4; }
+.sz-dark[data-accent="azulado"], [data-theme="dark"][data-accent="azulado"] { --sz-primary: #3ecfb2; --sz-on-primary: #06251f; }
+@media (prefers-color-scheme: light) { :root[data-accent="azulado"]:not(.sz-dark):not([data-theme="dark"]) { --sz-bg: #f1f6f4; } }
+@media (prefers-color-scheme: dark) { :root[data-accent="azulado"]:not(.sz-light):not([data-theme="light"]) { --sz-primary: #3ecfb2; --sz-on-primary: #06251f; } }
+
+/* ── Separación entre controles (siempre) ──
+   Botones, cuadros de texto, selectores y deslizadores sueltos llevan 8 px a la derecha y debajo, así que nunca quedan pegados.
+   No se aplica donde ya manda un gap (.sz-row, .sz-col, .sz-grid, .sz-card, contenedores flex/grid) ni a los controles
+   colocados por coordenadas (.spk-ctrl). Con :where() tiene especificidad cero: cualquier regla tuya la sustituye. */
+:where(.sz-btn,.sz-input,.sz-select,.sz-textarea,.sz-slider,input[type=range]):where(:not(.spk-ctrl)){margin:0 8px 8px 0}
+:where(.sz-row,.sz-col,.sz-grid,.sz-field,.sz-card,.sz-page,.sz-modal,.sz-toolbar,[style*="display:flex"],[style*="display: flex"],[style*="display:grid"],[style*="display: grid"])>:where(.sz-btn,.sz-input,.sz-select,.sz-textarea,.sz-slider,input[type=range]){margin:0}
 </style>
 
 <!-- ══ APP SHELL ══════════════════════════════════════════════════════════ -->
@@ -1120,6 +1155,7 @@ input[type=checkbox],input[type=range],input[type=radio]{accent-color:var(--sz-p
     <span class="sz-badge" id="countBadge" data-spork-text="count" style="min-width:28px;text-align:center;font-variant-numeric:tabular-nums" title="Contador reactivo"></span>
     <span class="sz-toolbar-sep"></span>
     <button class="sz-toolbar-btn sz-toolbar-btn-wide" id="themeBtn" onclick="toggleTheme()">🌙 Oscuro</button>
+    <select class="sz-select" id="accentSel" title="Color de acento" onchange="Spork.accent(this.value)" style="width:auto;height:28px;margin:0 0 0 8px;padding:0 24px 0 8px;font-size:.8rem"><option value="">🎨 Estándar</option><option value="verde">🎨 Verde</option><option value="azul">🎨 Azul</option><option value="ambar">🎨 Ámbar</option><option value="azulado">🎨 Azulado</option></select>
   </div>
 
   <!-- Sidebar -->
@@ -2337,6 +2373,15 @@ input[type=checkbox],input[type=range],input[type=radio]{accent-color:var(--sz-p
     refresh:   refresh,        /* reevalúa todos los bindings */
     destroy:   destroy,
     rebuild:   function () { buildIndex(); dirtyAll = true; render(); },
+    accents:   ["verde", "azul", "ambar", "azulado"],
+    /* color de acento: Spork.accent("azul") lo pone, Spork.accent("") vuelve al estándar, sin argumento devuelve el actual */
+    accent:    function (name) {
+      var h = document.documentElement;
+      if (name === undefined) return h.getAttribute("data-accent") || "";
+      h.style.removeProperty("--sz-primary");
+      if (name) h.setAttribute("data-accent", String(name)); else h.removeAttribute("data-accent");
+      return name || "";
+    },
     _eval:     function (src, o) { return evaluate(src, o); },
     _stats:    stats,
     configure: function (options) {
