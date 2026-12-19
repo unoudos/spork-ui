@@ -1,4 +1,4 @@
-/* Spork Core v4.5 - reactive micro-runtime by @uno_u_dos
+/* Spork Core v4.6 - reactive micro-runtime by @uno_u_dos
  *
  * Directives:
  *   data-spork-text="expr"           → textContent reactivo
@@ -815,7 +815,7 @@
   }
 
   global.Spork = {
-    version:   "4.5",
+    version:   "4.6",
     set:       set,
     init:      init,
     state:     state,
